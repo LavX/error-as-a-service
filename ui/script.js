@@ -1,5 +1,5 @@
 // API Configuration - use relative URL for same-origin requests
-const API_BASE_URL = '/yes';
+const API_BASE_URL = '/error';
 
 // DOM Elements
 const themeToggle = document.getElementById('themeToggle');
@@ -150,7 +150,7 @@ async function fetchReason() {
         const data = await response.json();
         
         // Display result
-        displayResult(data.reason);
+        displayResult(data.error);
         showNotification('Success!', 'success');
         
     } catch (error) {
@@ -163,9 +163,9 @@ async function fetchReason() {
     }
 }
 
-function displayResult(reason) {
+function displayResult(error) {
     resultPlaceholder.style.display = 'none';
-    resultText.textContent = reason;
+    resultText.textContent = error;
     resultText.classList.add('show');
     copyBtn.style.display = 'flex';
     

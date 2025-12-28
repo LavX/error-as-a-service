@@ -20,12 +20,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Load reasons from JSON file
-def load_reasons():
+# Load errors from JSON file
+def load_errors():
     with open('reasons.json', 'r', encoding='utf-8') as f:
         return json.load(f)
 
-reasons = load_reasons()
+errors = load_errors()
 
 # Rate limiter: 120 requests per minute per IP
 def get_client_ip(request: Request) -> str:
@@ -39,12 +39,12 @@ limiter = Limiter(key_func=get_client_ip)
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
-@app.get('/yes')
+@app.get('/error')
 @limiter.limit("120/minute")
-async def get_random_reason(request: Request):
-    """Return a random affirmation."""
-    reason = random.choice(reasons)
-    return {"reason": reason}
+async def get_random_error(request: Request):
+    """Return a random error message."""
+    error = random.choice(errors)
+    return {"error": error}
 
 @app.exception_handler(RateLimitExceeded)
 async def rate_limit_exceeded_handler(request: Request, exc: RateLimitExceeded):
@@ -60,5 +60,5 @@ app.mount("/", StaticFiles(directory="./ui", html=True), name="ui")
 if __name__ == '__main__':
     import uvicorn
     port = int(os.environ.get('PORT', 3000))
-    print(f"Yes-as-a-Service is running on port {port}")
+    print(f"Error as a Service is running on port {port}")
     uvicorn.run(app, host='0.0.0.0', port=port)

@@ -1,4 +1,5 @@
 {
+  "name": "Error as a Service (Python)",
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
   "mounts": [
     "type=bind,source=${localEnv:HOME}${localEnv:USERPROFILE}/.ssh,target=/root/.ssh"
